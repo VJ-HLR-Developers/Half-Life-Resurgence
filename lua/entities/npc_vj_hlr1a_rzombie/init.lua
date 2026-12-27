@@ -31,9 +31,11 @@ function ENT:OnThinkActive()
 	end
 end
 
+local baseOnDamaged = ENT.OnDamaged
 local vec = Vector()
 --
 function ENT:OnDamaged(dmginfo, hitgroup, status)
+	baseOnDamaged(self, dmginfo, hitgroup, status)
 	if status == "Init" then
 		if dmginfo:GetDamagePosition() != vec and !dmginfo:IsExplosionDamage() and hitgroup != HITGROUP_HEAD then
 			-- Ricochet effect
