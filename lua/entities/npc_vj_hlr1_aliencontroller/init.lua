@@ -40,7 +40,7 @@ ENT.AnimTbl_Death = ACT_DIESIMPLE
 ENT.DeathAnimationTime = 1.2
 
 ENT.CanFlinch = true
-ENT.AnimTbl_Flinch = ACT_BIG_FLINCH
+ENT.AnimTbl_Flinch = ACT_SMALL_FLINCH
 
 ENT.SoundTbl_Idle = {"vj_hlr/gsrc/npc/controller/con_idle1.wav", "vj_hlr/gsrc/npc/controller/con_idle2.wav", "vj_hlr/gsrc/npc/controller/con_idle3.wav", "vj_hlr/gsrc/npc/controller/con_idle4.wav", "vj_hlr/gsrc/npc/controller/con_idle5.wav"}
 ENT.SoundTbl_Alert = {"vj_hlr/gsrc/npc/controller/con_alert1.wav", "vj_hlr/gsrc/npc/controller/con_alert2.wav", "vj_hlr/gsrc/npc/controller/con_alert3.wav"}
@@ -208,6 +208,14 @@ end
 
 function ENT:RangeAttackProjVel(projectile)
 	return VJ.CalculateTrajectory(self, self:GetEnemy(), "Line", projectile:GetPos(), 1, 700)
+end
+
+function ENT:OnDamaged(dmginfo, hitgroup, status)
+	if status == "PreDamage" then
+		local hvyDmg = dmginfo:GetDamage() > 30
+		self.FlinchChance = hvyDmg and 6 or 14
+		self.AnimTbl_Flinch = hvyDmg and ACT_BIG_FLINCH or ACT_SMALL_FLINCH
+	end
 end
 
 function ENT:OnDeath(dmginfo, hitgroup, status)

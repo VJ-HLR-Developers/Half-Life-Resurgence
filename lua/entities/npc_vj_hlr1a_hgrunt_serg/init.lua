@@ -35,12 +35,8 @@ end
 
 function ENT:OnDamaged(dmginfo, hitgroup, status)
 	if status == "PreDamage" then
-		if dmginfo:GetDamage() > 30 then
-			self.FlinchChance = 6
-			self.AnimTbl_Flinch = ACT_BIG_FLINCH
-		else
-			self.FlinchChance = 14
-			self.AnimTbl_Flinch = ACT_SMALL_FLINCH
-		end
+		local hvyDmg = dmginfo:GetDamage() > 30
+		self.FlinchChance = hvyDmg and 6 or 14
+		self.AnimTbl_Flinch = hvyDmg and ACT_BIG_FLINCH or ACT_SMALL_FLINCH
 	end
 end
