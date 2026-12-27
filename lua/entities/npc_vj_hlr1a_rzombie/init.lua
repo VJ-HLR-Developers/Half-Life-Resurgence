@@ -46,9 +46,9 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
 			util.Effect("VJ_HLR_Rico", rico)
 			dmginfo:SetDamage(dmginfo:GetDamage() * 0.5) -- Reduce incoming damage to half if it's not a headshot or explosive damage
 		end
-	elseif status == "Init" then
 		if hitgroup == HITGROUP_HEAD then -- We've been headshot! Spurt blood!
 			self:SpawnBloodParticles(dmginfo, hitgroup)
+			self:SpawnBloodDecals(dmginfo, hitgroup)
 		end
 	end
 end
