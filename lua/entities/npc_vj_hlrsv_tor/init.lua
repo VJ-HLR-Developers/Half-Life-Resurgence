@@ -202,7 +202,7 @@ function ENT:OnDamaged(dmginfo, hitgroup, status)
 				VJ.EmitSound(self, "vj_hlr/gsrc/npc/tor_sven/tor-summon.wav", 80)
 				effects.BeamRingPoint(self:GetPos() + self:GetForward() * 20, 0.3, 2, 600, 60, 0, Color(0, 0, 255), {framerate = 20, flags = 0})
 				util.ScreenShake(self:GetPos(), 10, 10, 1, 1000)
-				VJ.ApplyRadiusDamage(self, self, self:GetPos(), 500, 20, DMG_SONIC, true, true, {DisableVisibilityCheck=true, Force = 80})
+				VJ.ApplyRadiusDamage(self, self, self:GetPos(), 500, 20, DMG_SONIC, true, true, {DisableVisibilityCheck = true, Force = 80})
 			end
 		end)
 	end

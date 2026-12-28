@@ -25,7 +25,6 @@ ENT.ProjectileType = VJ.PROJ_TYPE_GRAVITY
 ENT.DoesRadiusDamage = true
 ENT.RadiusDamageRadius = 150
 ENT.RadiusDamage = 80
-ENT.RadiusDamageUseRealisticRadius = true
 ENT.RadiusDamageType = DMG_BLAST
 ENT.RadiusDamageForce = 90
 ENT.CollisionDecal = "VJ_HLR1_Scorch"

@@ -23,7 +23,6 @@ ENT.Model = "models/weapons/w_missile_launch.mdl"
 ENT.DoesRadiusDamage = true
 ENT.RadiusDamageRadius = 250
 ENT.RadiusDamage = 150
-ENT.RadiusDamageUseRealisticRadius = true
 ENT.RadiusDamageType = DMG_BLAST
 ENT.RadiusDamageForce = 90
 ENT.CollisionDecal = "Scorch"

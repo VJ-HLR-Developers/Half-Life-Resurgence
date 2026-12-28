@@ -60,13 +60,13 @@ function SWEP:OnPrimaryAttack(status, statusData)
 
 		-- Create the rocket entity
 		local owner = self:GetOwner()
+		local spawnPos = self:GetBulletPos()
 		local proj = ents.Create("obj_vj_hlr2_rocket")
 		if owner:IsPlayer() then
 			local plyAng = owner:GetAimVector():Angle()
-			proj:SetPos(owner:GetShootPos() + plyAng:Forward() * -20 + plyAng:Up() * -9 + plyAng:Right() * 10)
+			proj:SetPos(spawnPos + plyAng:Forward() * -20 + plyAng:Up() * -9 + plyAng:Right() * 10)
 			proj:SetAngles(plyAng)
 		else
-			local spawnPos = self:GetBulletPos()
 			proj:SetPos(spawnPos)
 			proj:SetAngles((owner:IsNPC() and IsValid(owner:GetEnemy()) and (owner:GetEnemy():GetPos() - spawnPos):Angle()) or owner:GetAngles())
 		end

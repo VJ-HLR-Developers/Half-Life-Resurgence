@@ -48,7 +48,6 @@ ENT.Model = "models/vj_hlr/hl1/rpgrocket.mdl"
 ENT.DoesRadiusDamage = true
 ENT.RadiusDamageRadius = 150
 ENT.RadiusDamage = 100
-ENT.RadiusDamageUseRealisticRadius = true
 ENT.RadiusDamageType = DMG_BLAST
 ENT.RadiusDamageForce = 90
 ENT.RemoveDelay = 6

@@ -26,7 +26,6 @@ ENT.CollisionBehavior = VJ.PROJ_COLLISION_NONE
 ENT.DoesRadiusDamage = true
 ENT.RadiusDamageRadius = 150
 ENT.RadiusDamage = 80
-ENT.RadiusDamageUseRealisticRadius = true
 ENT.RadiusDamageType = DMG_RADIATION
 ENT.RadiusDamageForce = 90
 ENT.SoundTbl_OnCollide = {"vj_hlr/gsrc/wep/sporelauncher/spore_hit1.wav", "vj_hlr/gsrc/wep/sporelauncher/spore_hit2.wav", "vj_hlr/gsrc/wep/sporelauncher/spore_hit3.wav"}

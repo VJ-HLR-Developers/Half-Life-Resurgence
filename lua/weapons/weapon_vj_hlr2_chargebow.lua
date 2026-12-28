@@ -91,7 +91,7 @@ function SWEP:OnPrimaryAttack(status, statusData)
 			local spawnPos = self:GetBulletPos()
 			if owner:IsPlayer() then
 				local plyAng = owner:GetAimVector():Angle()
-				projectile:SetPos(owner:GetShootPos() + plyAng:Forward()*-33 + plyAng:Up()*-5 + plyAng:Right())
+				projectile:SetPos(spawnPos + plyAng:Forward()*-33 + plyAng:Up()*-5 + plyAng:Right())
 				projectile:SetAngles(plyAng)
 			else
 				projectile:SetPos(spawnPos)
