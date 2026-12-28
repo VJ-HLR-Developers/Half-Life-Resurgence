@@ -32,7 +32,7 @@ ENT.DisableFootStepSoundTimer = true
 ENT.HasDeathAnimation = true
 
 ENT.CanFlinch = true
-ENT.AnimTbl_Flinch = ACT_FLINCH_PHYSICS
+ENT.AnimTbl_Flinch = {ACT_SMALL_FLINCH, ACT_FLINCH_PHYSICS}
 ENT.FlinchHitGroupMap = {
 	{HitGroup = HITGROUP_LEFTARM, Animation = ACT_FLINCH_LEFTARM},
 	{HitGroup = HITGROUP_LEFTLEG, Animation = ACT_FLINCH_LEFTLEG},
@@ -89,11 +89,17 @@ function ENT:TranslateActivity(act)
 	return self.BaseClass.TranslateActivity(self, act)
 end
 
-function ENT:OnDamaged(dmginfo, hitgroup, status)
-	if status == "PreDamage" then
-		local hvyDmg = dmginfo:GetDamage() > 30
-		self.FlinchChance = hvyDmg and 6 or 14
-		self.AnimTbl_Flinch = hvyDmg and ACT_BIG_FLINCH or ACT_SMALL_FLINCH
+local defFlinch = {ACT_SMALL_FLINCH, ACT_FLINCH_PHYSICS}
+--
+function ENT:OnFlinch(dmginfo, hitgroup, status)
+	if status == "Init" then
+		if dmginfo:GetDamage() > 30 then
+			self.FlinchChance = 6
+			self.AnimTbl_Flinch = ACT_BIG_FLINCH
+		else
+			self.FlinchChance = 14
+			self.AnimTbl_Flinch = defFlinch
+		end
 	end
 end
 
