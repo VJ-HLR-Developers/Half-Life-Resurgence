@@ -1,4 +1,5 @@
 "vertexlitgeneric"
 {
 	"$basetexture" "models/hl_resurgence/hl1/gibs/Skin_Side1"
+	"$nocull" "1"
 }
